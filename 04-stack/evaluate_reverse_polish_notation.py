@@ -1,3 +1,18 @@
+"""
+Problem: Evaluate Reverse Polish Notation  (https://leetcode.com/problems/evaluate-reverse-polish-notation/)
+
+Brute force: find the first operator, apply it to the two tokens before it, splice the result back
+             into the list and start again. Each splice shifts the list, O(n) per operator -> O(n²).
+Better idea: a stack. Push numbers. On an operator, pop b (right operand) then a (left operand)
+             and push a op b. The single value left at the end is the answer.
+             Pop order matters for - and /: "5 8 -" is 5 - 8.
+             int(a / b) cuts toward zero as the problem asks: -7 / 2 -> -3, while -7 // 2 would give -4.
+
+Time:  O(n)  each token is pushed once and popped at most once
+Space: O(n)  the stack holds the numbers still waiting for an operator
+"""
+
+
 class Solution:
     def evalRPN(self, tokens: list[str]) -> int:
 

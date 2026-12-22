@@ -1,3 +1,17 @@
+"""
+Problem: Valid Parentheses  (https://leetcode.com/problems/valid-parentheses/)
+
+Brute force: keep deleting any "()", "[]" or "{}" pair from the string until nothing changes;
+             valid if the string ends up empty. Each pass is O(n) and there can be n/2 passes -> O(n²).
+Better idea: a stack. Push every opener. On a closer, the top of the stack must be its matching
+             opener: pop it. An empty stack on a closer, or a wrong type, means False.
+             At the end the stack must be empty, or something was left open ("((").
+
+Time:  O(n)  each character is pushed or popped once
+Space: O(n)  the stack can hold every opener ("((((")
+"""
+
+
 class Solution:
     def isValid(self, s: str) -> bool:
 
